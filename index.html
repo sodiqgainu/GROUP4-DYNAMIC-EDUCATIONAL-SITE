@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduHub - Dynamic Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="yabatechLogo.png" alt="Yabatech Logo" class="logo-img">
+                    <span>EduHub</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#courses" class="nav-link">Courses</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Master Programming & Computer Science</h1>
+            <p class="hero-subtitle">Explore our comprehensive courses and start your coding journey today</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToCourses()">Browse Courses</button>
+                <button class="btn btn-secondary" onclick="showSearch()">Search Courses</button>
+            </div>
+        </div>
+        <div class="hero-animation">
+            <div class="code-block">
+                <span class="code-line">const future = learn();</span>
+                <span class="code-line">while(future.potential > 0) {</span>
+                <span class="code-line"> grow();</span>
+                <span class="code-line">}</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section id="search-section" class="search-section">
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search for courses, topics, or instructors...">
+                <button id="search-btn" onclick="searchAndScroll()">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section id="filters" class="filter-section">
+        <div class="filter-container">
+            <div class="filter-group">
+                <label for="category-filter">Category:</label>
+                <select id="category-filter" onchange="filterCourses()">
+                    <option value="all">All Categories</option>
+                    <option value="programming">Programming</option>
+                    <option value="computer-science">Computer Science</option>
+                    <option value="web-development">Web Development</option>
+                    <option value="data-science">Data Science</option>
+                    <option value="mobile-development">Mobile Development</option>
+                    <option value="design">Design</option>
+                    <option value="devops">DevOps</option>
+                    <option value="emerging-tech">Emerging Tech</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="level-filter">Level:</label>
+                <select id="level-filter" onchange="filterCourses()">
+                    <option value="all">All Levels</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="duration-filter">Duration:</label>
+                <select id="duration-filter" onchange="filterCourses()">
+                    <option value="all">All Durations</option>
+                    <option value="short">Short (1-4 weeks)</option>
+                    <option value="medium">Medium (5-12 weeks)</option>
+                    <option value="long">Long (13+ weeks)</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <h2 class="section-title">Featured Courses</h2>
+            <div id="courses-grid" class="courses-grid">
+                <!-- Courses will be dynamically inserted here -->
+            </div>
+            <div class="load-more-container">
+                <button class="btn btn-outline" onclick="loadMoreCourses()">Load More Courses</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Modal -->
+    <div id="course-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body">
+                <!-- Course details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About EduHub</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>EduHub is your premier destination for high-quality online education in programming, computer
+                        science, and emerging technologies. We partner with industry experts to bring you comprehensive,
+                        practical courses that prepare you for real-world challenges.</p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <h3 class="countup" data-target="50000" data-suffix="+">0</h3>
+                            <p>Active Students</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 class="countup" data-target="100" data-suffix="+">0</h3>
+                            <p>Expert Instructors</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 class="countup" data-target="500" data-suffix="+">0</h3>
+                            <p>Courses Available</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 class="countup" data-target="95" data-suffix="%">0</h3>
+                            <p>Satisfaction Rate</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-features">
+                    <div class="feature">
+                        <i class="fas fa-certificate"></i>
+                        <h4>Industry-Recognized Certificates</h4>
+                        <p>Earn certificates that employers value</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-users"></i>
+                        <h4>Expert Instructors</h4>
+                        <p>Learn from industry professionals</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-clock"></i>
+                        <h4>Flexible Learning</h4>
+                        <p>Study at your own pace</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>Mobile Friendly</h4>
+                        <p>Learn on any device</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">What Our Students Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"EduHub transformed my career. The Python course was comprehensive and the instructor was
+                            amazing!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Data Scientist at Tech Corp</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"The web development courses gave me the skills I needed to land my dream job as a frontend
+                            developer."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Mike Chen</h4>
+                            <p>Frontend Developer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"Excellent platform with high-quality content. The mobile development course was exactly what
+                            I needed."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Emily Brown</h4>
+                            <p>Mobile App Developer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@eduhub.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Tech Street, Silicon Valley, CA 94025</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form onsubmit="handleContactForm(event)">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EduHub</h3>
+                    <p>Your gateway to quality programming and computer science education.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Programming</a></li>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">Data Science</a></li>
+                        <li><a href="#">Mobile Development</a></li>
+                        <li><a href="#">Design</a></li>
+                        <li><a href="#">DevOps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get updates on new courses and special offers</p>
+                    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EduHub. All rights reserved. MADE BY GROUP 4</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
