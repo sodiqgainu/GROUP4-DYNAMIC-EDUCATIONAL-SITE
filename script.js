@@ -934,10 +934,14 @@ function scrollToCourses() {
 }
 
 function showSearch() {
+  // Scroll to search section
   document
     .getElementById('search-section')
-    .scrollIntoView({ behavior: 'smooth' });
-  setTimeout(() => searchInput.focus(), 500);
+    .scrollIntoView({ behavior: 'smooth', block: 'center' });
+  // Focus on the search input after scrolling
+  setTimeout(() => {
+    document.getElementById('search-input').focus();
+  }, 500);
 }
 
 // Course actions (placeholder functions)
